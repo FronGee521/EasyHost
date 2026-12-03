@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Изи Хост</string>
+    <string name="tagline">ЛОКАЛЬНАЯ РАЗРАБОТКА</string>
+
+    <!-- Main screen -->
+    <string name="settings">Настройки</string>
+    <string name="server_running_caps">СЕРВЕР РАБОТАЕТ</string>
+    <string name="server_stopped_caps">СЕРВЕР ОСТАНОВЛЕН</string>
+    <string name="ready_to_start">Готов к запуску</string>
+    <string name="sites_running">Запущено сайтов: %1$d</string>
+    <string name="status_pick_folder">Выберите папку Host</string>
+    <string name="status_folder_connected">Папка подключена</string>
+    <string name="status_port_range">Порт должен быть 1024–65535</string>
+    <string name="status_stopped">Сервер остановлен</string>
+    <string name="status_start_error">Не удалось запустить: %1$s</string>
+    <string name="status_browser_error">Не удалось открыть браузер</string>
+    <string name="status_no_wifi_ip">Не удалось определить IP Wi-Fi</string>
+    <string name="link_copied">Ссылка скопирована</string>
+    <string name="clip_label">Ссылка EasyHost</string>
+    <string name="share_title">Поделиться ссылкой</string>
+    <string name="close">Закрыть</string>
+
+    <string name="btn_start">Запуск</string>
+    <string name="btn_stop">Стоп</string>
+    <string name="btn_stop_all">Остановить все</string>
+    <string name="btn_timer">Таймер</string>
+    <string name="lan_unavailable">IP Wi-Fi недоступен</string>
+    <string name="cd_open">Открыть в браузере</string>
+    <string name="cd_copy">Скопировать LAN-ссылку</string>
+    <string name="cd_share">Поделиться ссылкой</string>
+    <string name="cd_qr">Показать QR-код</string>
+
+    <string name="my_projects">МОИ ПРОЕКТЫ</string>
+    <string name="refresh">Обновить</string>
+    <string name="connect_folder_title">Подключите папку с сайтами</string>
+    <string name="connect_folder_hint">Выберите Documents/Host или создайте её</string>
+    <string name="choose_folder">Выбрать папку</string>
+    <string name="no_projects">Пока нет проектов. Создайте папку сайта внутри Host.</string>
+    <string name="no_index">Нет index.html / index.php</string>
+    <string name="untitled">Без названия</string>
+    <string name="footer">Локальный хостинг · HTML / CSS / JS</string>
+
+    <!-- Auto-stop timer -->
+    <string name="timer_title">Автостоп</string>
+    <string name="timer_min">%1$d мин</string>
+    <string name="timer_hour">%1$d ч</string>
+    <string name="timer_off">Выключить таймер</string>
+    <string name="timer_active">Автостоп в %1$s</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">Настройки</string>
+    <string name="port_label">Базовый порт</string>
+    <string name="port_range_hint">Диапазон: 1024–65535. Каждый следующий сайт получает следующий свободный порт.</string>
+    <string name="live_reload_title">Автообновление страниц</string>
+    <string name="live_reload_hint">Страница в браузере перезагружается при изменении файлов. Немного увеличивает расход батареи.</string>
+    <string name="password_title">Пароль для других устройств</string>
+    <string name="password_hint">Не задан. Другие устройства не смогут подключиться, пока вы не зададите пароль; на этом телефоне сайты доступны.</string>
+    <string name="password_set">Пароль задан. Спрашивается только с других устройств, не на этом телефоне.</string>
+    <string name="password_field">Новый пароль</string>
+    <string name="password_save">Сохранить</string>
+    <string name="password_remove">Удалить</string>
+    <string name="password_too_short">Пароль должен быть не короче 4 символов</string>
+    <string name="password_saved">Пароль сохранён</string>
+    <string name="password_removed">Пароль удалён</string>
+    <string name="password_warning">По обычному HTTP пароль не шифруется: он защищает от случайных гостей в домашней сети, но не от того, кто перехватывает трафик.</string>
+    <string name="done">Готово</string>
+
+    <!-- Notification -->
+    <string name="channel_name">Состояние Изи Хост</string>
+    <string name="channel_desc">Показывает, что локальный веб-сервер запущен</string>
+    <string name="notif_title">Изи Хост · сервер работает</string>
+    <string name="notif_starting">Запуск…</string>
+    <string name="notif_multi">Запущено сайтов: %1$d</string>
+    <string name="notif_autostop">Автостоп в %1$s</string>
+    <string name="notif_stop">Остановить все</string>
+    <string name="notif_start_failed">Не удалось запустить сервер</string>
+
+    <!-- Widget and quick settings tile -->
+    <string name="widget_desc">Запустить последний сайт или остановить все</string>
+    <string name="widget_running">Работает: %1$d</string>
+    <string name="widget_no_project">Сначала выберите проект в приложении</string>
+    <string name="tile_off">Выкл.</string>
+</resources>
