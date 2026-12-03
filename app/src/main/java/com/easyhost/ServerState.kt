@@ -21,8 +21,4 @@ object ServerState {
 
     /** Последняя ошибка запуска; Activity показывает её и обнуляет. */
     var error by mutableStateOf<String?>(null)
-
-    /** LAN clients seen by the running HTTP servers. */
-    var clients by mutableStateOf<List<ActiveClient>>(emptyList())
-        internal set
 }

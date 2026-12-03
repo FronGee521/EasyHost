@@ -5,7 +5,6 @@ import fi.iki.elonen.NanoHTTPD
 /** Ответы HTTP-сервера на русском или английском — по заголовку Accept-Language. */
 enum class Msg(val en: String, val ru: String) {
     UNAUTHORIZED("Password required", "Требуется пароль"),
-    CLIENT_BLOCKED("This device was blocked by the EasyHost owner.", "Это устройство заблокировано владельцем EasyHost."),
     BAD_URL("Bad URL", "Некорректный URL"),
     FORBIDDEN("Forbidden path", "Доступ к пути запрещён"),
     PROJECT_NOT_FOUND("Project not found", "Проект не найден"),

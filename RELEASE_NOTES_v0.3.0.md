@@ -1,5 +1,15 @@
 # Easy Host v0.3.0 — Release notes / Что нового
 
+
+## Кастомная авторизация
+
+- Вместо стандартного браузерного HTTP Basic prompt показывается встроенная адаптивная страница входа EasyHost.
+- После правильного пароля выдаётся случайная HttpOnly cookie-сессия на 12 часов. Сессия общая для сайтов EasyHost на одном IP/домене.
+- Доступ с самого телефона остаётся без пароля.
+- Добавлена блокировка перебора: после пяти неверных попыток вход с IP временно блокируется на минуту.
+- Выход: `/__easyhost/logout`.
+- QR-сопряжение с телевизором не входит в эту реализацию.
+
 ## English
 ### Added
 - **Multiple sites at once**, each on its own port (next free port is chosen automatically); per-site Start/Stop.
@@ -35,11 +45,3 @@ Custom `.local` domain name, HTTPS, PHP, WebSocket chat.
 
 ### Не включено
 Своё имя `.local`, HTTPS, PHP, WebSocket-чат.
-
-## Final polish
-
-- Replaced the compact settings dialog with a full-screen settings page grouped into Server, Access, and Connected devices sections.
-- Added a LAN client activity list showing IP address, browser User-Agent, last requested path/port, request count, and last-seen time.
-- Added IP-level Kick and Unblock actions. Kicked clients receive HTTP 403 for subsequent requests while at least one site remains running.
-- Client activity is kept in memory only; entries expire after 30 minutes and the list/block state resets when all sites stop.
-- Clarified in the UI that multiple devices behind the same shared IP may be affected by an IP-level kick.

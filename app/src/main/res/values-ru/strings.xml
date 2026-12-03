@@ -56,7 +56,7 @@
     <string name="live_reload_hint">Страница в браузере перезагружается при изменении файлов. Немного увеличивает расход батареи.</string>
     <string name="password_title">Пароль для других устройств</string>
     <string name="password_hint">Не задан. Любой в вашей Wi-Fi сети может открыть сайты.</string>
-    <string name="password_set">Пароль задан. Спрашивается только с других устройств, не на этом телефоне.</string>
+    <string name="password_set">Пароль задан. Другие устройства увидят страницу входа EasyHost; этот телефон остаётся доверенным.</string>
     <string name="password_field">Новый пароль</string>
     <string name="password_save">Сохранить</string>
     <string name="password_remove">Удалить</string>
@@ -81,25 +81,4 @@
     <string name="widget_running">Работает: %1$d</string>
     <string name="widget_no_project">Сначала выберите проект в приложении</string>
     <string name="tile_off">Выкл.</string>
-
-    <string name="settings_subtitle">Сервер, безопасность и подключённые устройства</string>
-    <string name="settings_server_section">Сервер</string>
-    <string name="settings_server_description">Сеть и настройки обновления страниц</string>
-    <string name="settings_security_section">Доступ</string>
-    <string name="settings_security_description">Защита паролем для других устройств в сети</string>
-    <string name="settings_footer">Кик блокирует IP устройства, пока работает хотя бы один сайт. Устройства за общим прокси или общим IP могут блокироваться вместе.</string>
-    <string name="clients_title">Подключённые устройства</string>
-    <string name="clients_description">Устройства, недавно отправлявшие запросы к вашим сайтам</string>
-    <string name="clients_active_count">Сейчас активны: %1$d</string>
-    <string name="clients_kick_hint">Кик блокирует дальнейшие запросы с этого IP</string>
-    <string name="clients_empty">Подключений пока не было</string>
-    <string name="client_blocked">ЗАБЛОКИРОВАН</string>
-    <string name="client_active">АКТИВЕН</string>
-    <string name="client_recent">НЕДАВНО</string>
-    <string name="client_unknown">Неизвестное устройство</string>
-    <string name="client_requests">запросов</string>
-    <string name="client_last_seen">Последний запрос: %1$s</string>
-    <string name="client_kick">Кик</string>
-    <string name="client_unblock">Вернуть</string>
-
 </resources>

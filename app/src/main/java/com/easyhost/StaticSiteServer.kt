@@ -58,23 +58,12 @@ class StaticSiteServer(
 
     override fun serve(session: IHTTPSession): Response {
         val ru = session.prefersRussian()
-        val clientIp = session.remoteIpAddress
-        if (!Auth.isLocal(clientIp)) {
-            ClientRegistry.record(
-                ip = clientIp,
-                userAgent = session.headers["user-agent"] ?: "Unknown browser",
-                path = session.uri.substringBefore('?'),
-                port = listeningPort
-            )
-            if (ClientRegistry.isBlocked(clientIp)) {
-                return page(ru, Response.Status.FORBIDDEN, Msg.CLIENT_BLOCKED)
-            }
-        }
+
+        // Built-in branded login and logout endpoints are handled before the site gate.
+        Auth.handle(session, settings)?.let { return it }
 
         if (!Auth.isAuthorized(session, settings)) {
-            return page(ru, Response.Status.UNAUTHORIZED, Msg.UNAUTHORIZED).also {
-                it.addHeader("WWW-Authenticate", "Basic realm=\"Easy Host\", charset=\"UTF-8\"")
-            }
+            return Auth.unauthorizedPage(session)
         }
 
         if (session.uri == LiveReload.ENDPOINT) {
