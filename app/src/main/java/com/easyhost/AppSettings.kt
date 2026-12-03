@@ -57,8 +57,8 @@ class AppSettings(context: Context) {
     }
 
     fun checkPassword(candidate: String): Boolean {
-        val saltS = prefs.getString("pw_salt", null) ?: return false
-        val hashS = prefs.getString("pw_hash", null) ?: return false
+        val saltS = prefs.getString("pw_salt", null) ?: return true
+        val hashS = prefs.getString("pw_hash", null) ?: return true
         return try {
             val salt = Base64.decode(saltS, Base64.NO_WRAP)
             val expected = Base64.decode(hashS, Base64.NO_WRAP)

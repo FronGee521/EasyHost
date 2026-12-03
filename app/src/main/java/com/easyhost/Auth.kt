@@ -16,10 +16,8 @@ object Auth {
     private val verified = ConcurrentHashMap<String, String>()
 
     fun isAuthorized(session: NanoHTTPD.IHTTPSession, settings: AppSettings): Boolean {
-        // Local browser on the phone remains usable without a password. Remote clients
-        // must always authenticate: an unset password is not an open-network mode.
+        val currentHash = settings.passwordHash ?: return true
         if (isLocal(session.remoteIpAddress)) return true
-        val currentHash = settings.passwordHash ?: return false
 
         val header = session.headers["authorization"] ?: return false
         if (verified[header] == currentHash) return true
@@ -42,7 +40,7 @@ object Auth {
     }
 
     /** Запрос с самого телефона: loopback или один из собственных адресов устройства. */
-    private fun isLocal(ip: String?): Boolean {
+    internal fun isLocal(ip: String?): Boolean {
         if (ip == null) return false
         val addr = try {
             InetAddress.getByName(ip.substringBefore('%'))

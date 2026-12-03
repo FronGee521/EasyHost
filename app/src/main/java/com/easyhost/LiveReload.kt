@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.Uri
 import android.os.SystemClock
 import android.provider.DocumentsContract
-import java.security.MessageDigest
 
 /** Автообновление страницы: в HTML подмешивается скрипт, который опрашивает сервер. */
 object LiveReload {
@@ -47,7 +46,7 @@ class ProjectVersion(private val context: Context, private val rootDocUri: Uri) 
 
     private fun scan(): String {
         var count = 0
-        val digest = MessageDigest.getInstance("SHA-256")
+        var acc = 0L
         val queue = ArrayDeque<Pair<String, Int>>()
         queue.add(DocumentsContract.getDocumentId(rootDocUri) to 0)
         val projection = arrayOf(
@@ -60,28 +59,19 @@ class ProjectVersion(private val context: Context, private val rootDocUri: Uri) 
             val (docId, depth) = queue.removeFirst()
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(rootDocUri, docId)
             try {
-                val entries = mutableListOf<Triple<String, String, Pair<Long, Long>>>()
                 context.contentResolver.query(children, projection, null, null, null)?.use { c ->
-                    while (c.moveToNext()) {
-                        entries += Triple(
-                            c.getString(0) ?: "",
-                            c.getString(1) ?: "",
-                            c.getLong(2) to c.getLong(3)
-                        )
-                    }
-                }
-                for ((id, mime, metadata) in entries.sortedBy { it.first }) {
-                    if (count >= MAX_ENTRIES) break
-                    count++
-                    digest.update("$depth|$id|$mime|${metadata.first}|${metadata.second}\\n".toByteArray(Charsets.UTF_8))
-                    if (mime == DocumentsContract.Document.MIME_TYPE_DIR && depth < MAX_DEPTH) {
-                        queue.add(id to depth + 1)
+                    while (c.moveToNext() && count < MAX_ENTRIES) {
+                        val mime = c.getString(1)
+                        count++
+                        acc += c.getLong(2) * 31 + c.getLong(3)
+                        if (mime == DocumentsContract.Document.MIME_TYPE_DIR && depth < MAX_DEPTH) {
+                            queue.add(c.getString(0) to depth + 1)
+                        }
                     }
                 }
             } catch (_: Exception) { }
         }
-        val fingerprint = digest.digest().joinToString("") { "%02x".format(it) }
-        return "$count-$fingerprint"
+        return "$count-$acc"
     }
 
     private companion object {

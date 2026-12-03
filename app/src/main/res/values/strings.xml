@@ -55,7 +55,7 @@
     <string name="live_reload_title">Auto-reload pages</string>
     <string name="live_reload_hint">Refreshes the browser tab when you change files. Uses a bit more battery.</string>
     <string name="password_title">Password for other devices</string>
-    <string name="password_hint">Not set. Other devices are blocked until you set a password; this phone can still access local sites.</string>
+    <string name="password_hint">Not set. Anyone on your Wi-Fi can open your sites.</string>
     <string name="password_set">Password is set. Asked only from other devices, not on this phone.</string>
     <string name="password_field">New password</string>
     <string name="password_save">Save</string>
@@ -81,4 +81,25 @@
     <string name="widget_running">Running: %1$d</string>
     <string name="widget_no_project">Choose a project in the app first</string>
     <string name="tile_off">Off</string>
+
+    <string name="settings_subtitle">Server, security and connected devices</string>
+    <string name="settings_server_section">Server</string>
+    <string name="settings_server_description">Network and page refresh settings</string>
+    <string name="settings_security_section">Access</string>
+    <string name="settings_security_description">Password protection for other devices on your network</string>
+    <string name="settings_footer">Kicking blocks the device IP while at least one site is running. Devices behind the same proxy or shared IP may be affected together.</string>
+    <string name="clients_title">Connected devices</string>
+    <string name="clients_description">Devices that recently sent requests to your sites</string>
+    <string name="clients_active_count">Active now: %1$d</string>
+    <string name="clients_kick_hint">Kick blocks further requests from this IP</string>
+    <string name="clients_empty">No devices have connected yet</string>
+    <string name="client_blocked">BLOCKED</string>
+    <string name="client_active">ACTIVE</string>
+    <string name="client_recent">RECENT</string>
+    <string name="client_unknown">Unknown device</string>
+    <string name="client_requests">requests</string>
+    <string name="client_last_seen">Last request: %1$s</string>
+    <string name="client_kick">Kick</string>
+    <string name="client_unblock">Unblock</string>
+
 </resources>

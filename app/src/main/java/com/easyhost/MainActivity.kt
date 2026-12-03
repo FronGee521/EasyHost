@@ -44,6 +44,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
 import androidx.core.content.ContextCompat
 import androidx.documentfile.provider.DocumentFile
 import java.util.Date
@@ -86,7 +89,15 @@ fun EasyHostApp() {
 
     // Состояние серверов приходит из сервиса.
     val active = ServerState.sites
+    val clients = ServerState.clients
     val stopAt = ServerState.stopAt
+
+    LaunchedEffect(showSettings) {
+        while (showSettings) {
+            ClientRegistry.refresh()
+            delay(3000)
+        }
+    }
     val running = active.isNotEmpty()
     val activeByName = active.associateBy { it.name }
 
@@ -469,81 +480,267 @@ fun EasyHostApp() {
         }
 
         if (showSettings) {
-            AlertDialog(
+            Dialog(
                 onDismissRequest = { showSettings = false },
-                containerColor = Panel,
-                title = { Text(stringResource(R.string.settings_title)) },
-                text = {
-                    Column(Modifier.verticalScroll(rememberScrollState())) {
-                        // Порт
-                        Text(stringResource(R.string.port_label), color = Muted, fontSize = 12.sp)
-                        Spacer(Modifier.height(6.dp))
-                        OutlinedTextField(
-                            value = portText,
-                            onValueChange = {
-                                portText = it.filter(Char::isDigit).take(5)
-                                settings.portText = portText
-                            },
-                            singleLine = true
-                        )
-                        Spacer(Modifier.height(6.dp))
-                        Text(stringResource(R.string.port_range_hint), color = Muted, fontSize = 11.sp)
-
-                        // Автообновление
-                        Spacer(Modifier.height(18.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                properties = DialogProperties(usePlatformDefaultWidth = false)
+            ) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = Bg
+                ) {
+                    Column(Modifier.fillMaxSize()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Column(Modifier.weight(1f)) {
-                                Text(stringResource(R.string.live_reload_title), fontWeight = FontWeight.Medium)
-                                Text(stringResource(R.string.live_reload_hint), color = Muted, fontSize = 11.sp)
+                                Text(
+                                    stringResource(R.string.settings_title),
+                                    fontSize = 25.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    stringResource(R.string.settings_subtitle),
+                                    color = Muted,
+                                    fontSize = 12.sp
+                                )
                             }
-                            Spacer(Modifier.width(8.dp))
-                            Switch(
-                                checked = liveReload,
-                                onCheckedChange = { liveReload = it; settings.liveReload = it }
-                            )
+                            TextButton(onClick = { showSettings = false }) {
+                                Text(stringResource(R.string.done), color = Accent)
+                            }
                         }
 
-                        // Пароль
-                        Spacer(Modifier.height(18.dp))
-                        Text(stringResource(R.string.password_title), fontWeight = FontWeight.Medium)
-                        Text(
-                            stringResource(if (hasPassword) R.string.password_set else R.string.password_hint),
-                            color = if (hasPassword) Accent else Muted, fontSize = 11.sp
-                        )
-                        Spacer(Modifier.height(6.dp))
-                        OutlinedTextField(
-                            value = passwordInput,
-                            onValueChange = { passwordInput = it },
-                            label = { Text(stringResource(R.string.password_field)) },
-                            visualTransformation = PasswordVisualTransformation(),
-                            singleLine = true
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = {
-                                if (passwordInput.length < 4) {
-                                    Toast.makeText(context, R.string.password_too_short, Toast.LENGTH_SHORT).show()
-                                } else {
-                                    settings.setPassword(passwordInput)
-                                    hasPassword = true
-                                    passwordInput = ""
-                                    Toast.makeText(context, R.string.password_saved, Toast.LENGTH_SHORT).show()
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 28.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            item {
+                                SettingsSectionCard(
+                                    title = stringResource(R.string.settings_server_section),
+                                    subtitle = stringResource(R.string.settings_server_description)
+                                ) {
+                                    Text(stringResource(R.string.port_label), color = Muted, fontSize = 12.sp)
+                                    OutlinedTextField(
+                                        value = portText,
+                                        onValueChange = {
+                                            portText = it.filter(Char::isDigit).take(5)
+                                            settings.portText = portText
+                                        },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        singleLine = true,
+                                        label = { Text(stringResource(R.string.port_label)) }
+                                    )
+                                    Text(
+                                        stringResource(R.string.port_range_hint),
+                                        color = Muted,
+                                        fontSize = 11.sp
+                                    )
+                                    HorizontalDivider(color = Color(0xFF30333A))
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Column(Modifier.weight(1f)) {
+                                            Text(stringResource(R.string.live_reload_title), fontWeight = FontWeight.Medium)
+                                            Text(stringResource(R.string.live_reload_hint), color = Muted, fontSize = 11.sp)
+                                        }
+                                        Switch(
+                                            checked = liveReload,
+                                            onCheckedChange = { liveReload = it; settings.liveReload = it }
+                                        )
+                                    }
                                 }
-                            }) { Text(stringResource(R.string.password_save)) }
-                            if (hasPassword) {
-                                TextButton(onClick = {
-                                    settings.setPassword(null)
-                                    hasPassword = false
-                                    Toast.makeText(context, R.string.password_removed, Toast.LENGTH_SHORT).show()
-                                }) { Text(stringResource(R.string.password_remove), color = Muted) }
+                            }
+
+                            item {
+                                SettingsSectionCard(
+                                    title = stringResource(R.string.settings_security_section),
+                                    subtitle = stringResource(R.string.settings_security_description)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Column(Modifier.weight(1f)) {
+                                            Text(stringResource(R.string.password_title), fontWeight = FontWeight.Medium)
+                                            Text(
+                                                stringResource(if (hasPassword) R.string.password_set else R.string.password_hint),
+                                                color = if (hasPassword) Accent else Muted,
+                                                fontSize = 11.sp
+                                            )
+                                        }
+                                        Text(
+                                            if (hasPassword) "ON" else "OFF",
+                                            color = if (hasPassword) Accent else Muted,
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
+                                    OutlinedTextField(
+                                        value = passwordInput,
+                                        onValueChange = { passwordInput = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        label = { Text(stringResource(R.string.password_field)) },
+                                        visualTransformation = PasswordVisualTransformation(),
+                                        singleLine = true
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Button(
+                                            onClick = {
+                                                if (passwordInput.length < 4) {
+                                                    Toast.makeText(context, R.string.password_too_short, Toast.LENGTH_SHORT).show()
+                                                } else {
+                                                    settings.setPassword(passwordInput)
+                                                    hasPassword = true
+                                                    passwordInput = ""
+                                                    Toast.makeText(context, R.string.password_saved, Toast.LENGTH_SHORT).show()
+                                                }
+                                            },
+                                            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Bg)
+                                        ) { Text(stringResource(R.string.password_save)) }
+                                        if (hasPassword) {
+                                            OutlinedButton(onClick = {
+                                                settings.setPassword(null)
+                                                hasPassword = false
+                                                passwordInput = ""
+                                                Toast.makeText(context, R.string.password_removed, Toast.LENGTH_SHORT).show()
+                                            }) { Text(stringResource(R.string.password_remove)) }
+                                        }
+                                    }
+                                    Text(
+                                        stringResource(R.string.password_warning),
+                                        color = Muted,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
+
+                            item {
+                                SettingsSectionCard(
+                                    title = stringResource(R.string.clients_title),
+                                    subtitle = stringResource(R.string.clients_description)
+                                ) {
+                                    val recent = clients.filter {
+                                        System.currentTimeMillis() - it.lastSeenAt <= 30 * 60_000L || it.blocked
+                                    }
+                                    val activeCount = recent.count {
+                                        !it.blocked && System.currentTimeMillis() - it.lastSeenAt <= 2 * 60_000L
+                                    }
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Column(Modifier.weight(1f)) {
+                                            Text(
+                                                stringResource(R.string.clients_active_count, activeCount),
+                                                fontWeight = FontWeight.SemiBold
+                                            )
+                                            Text(
+                                                stringResource(R.string.clients_kick_hint),
+                                                color = Muted,
+                                                fontSize = 11.sp
+                                            )
+                                        }
+                                        TextButton(onClick = { ClientRegistry.refresh() }) {
+                                            Text(stringResource(R.string.refresh), color = Accent)
+                                        }
+                                    }
+                                    if (recent.isEmpty()) {
+                                        Text(
+                                            stringResource(R.string.clients_empty),
+                                            color = Muted,
+                                            fontSize = 13.sp,
+                                            modifier = Modifier.padding(vertical = 8.dp)
+                                        )
+                                    } else {
+                                        recent.forEach { client ->
+                                            HorizontalDivider(color = Color(0xFF30333A))
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp),
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
+                                                Column(Modifier.weight(1f)) {
+                                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                                        Text(client.ip, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                                        Spacer(Modifier.width(8.dp))
+                                                        Text(
+                                                            if (client.blocked) stringResource(R.string.client_blocked)
+                                                            else if (System.currentTimeMillis() - client.lastSeenAt <= 2 * 60_000L)
+                                                                stringResource(R.string.client_active)
+                                                            else stringResource(R.string.client_recent),
+                                                            color = if (client.blocked) Color(0xFFFF8A80) else Accent,
+                                                            fontSize = 10.sp,
+                                                            fontWeight = FontWeight.Bold
+                                                        )
+                                                    }
+                                                    Text(
+                                                        client.userAgent.ifBlank { stringResource(R.string.client_unknown) },
+                                                        color = Muted,
+                                                        fontSize = 10.sp,
+                                                        maxLines = 2,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
+                                                    Text(
+                                                        "${client.lastPath} · :${client.lastPort} · ${client.requests} ${stringResource(R.string.client_requests)}",
+                                                        color = Muted,
+                                                        fontSize = 10.sp,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
+                                                    Text(
+                                                        stringResource(
+                                                            R.string.client_last_seen,
+                                                            DateFormat.getTimeFormat(context).format(Date(client.lastSeenAt))
+                                                        ),
+                                                        color = Muted,
+                                                        fontSize = 10.sp
+                                                    )
+                                                }
+                                                Spacer(Modifier.width(8.dp))
+                                                if (client.blocked) {
+                                                    TextButton(onClick = { ClientRegistry.unblock(client.ip) }) {
+                                                        Text(stringResource(R.string.client_unblock), color = Accent)
+                                                    }
+                                                } else {
+                                                    TextButton(onClick = { ClientRegistry.kick(client.ip) }) {
+                                                        Text(stringResource(R.string.client_kick), color = Color(0xFFFF8A80))
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            item {
+                                Text(
+                                    stringResource(R.string.settings_footer),
+                                    color = Muted,
+                                    fontSize = 11.sp,
+                                    modifier = Modifier.padding(horizontal = 4.dp)
+                                )
                             }
                         }
-                        Text(stringResource(R.string.password_warning), color = Muted, fontSize = 11.sp)
                     }
-                },
-                confirmButton = {
-                    TextButton(onClick = { showSettings = false }) { Text(stringResource(R.string.done)) }
                 }
-            )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsSectionCard(
+    title: String,
+    subtitle: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = Panel),
+        shape = RoundedCornerShape(18.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = Muted, fontSize = 11.sp)
+            content()
         }
     }
 }

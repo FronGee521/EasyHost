@@ -11,9 +11,6 @@
 - **Home-screen widget** and **Quick Settings tile** (start last site / stop all).
 
 ### Changed
-- Remote access is denied until a password is configured; local access on the phone remains available.
-- Release APKs use a persistent keystore supplied through GitHub Actions secrets.
-- Live Reload folder fingerprints use a deterministic SHA-256 digest of file metadata.
 - One notification for all running sites, with **Stop all**.
 - Settings: "Port" is now the *base* port.
 - A `+` in a file name is no longer turned into a space.
@@ -32,12 +29,17 @@ Custom `.local` domain name, HTTPS, PHP, WebSocket chat.
 - **Виджет на рабочий стол** и **плитка в шторке** (запуск последнего сайта / остановка всех).
 
 ### Изменено
-- Доступ с других устройств закрыт, пока не задан пароль; на самом телефоне локальный доступ остаётся доступен.
-- Релизный APK подписывается постоянным ключом из GitHub Actions Secrets.
-- Отпечаток папки для Live Reload использует детерминированный SHA-256 по метаданным файлов.
 - Одно уведомление на все запущенные сайты, с кнопкой **«Остановить все»**.
 - В настройках «Порт» теперь *базовый* порт.
 - Символ `+` в имени файла больше не превращается в пробел.
 
 ### Не включено
 Своё имя `.local`, HTTPS, PHP, WebSocket-чат.
+
+## Final polish
+
+- Replaced the compact settings dialog with a full-screen settings page grouped into Server, Access, and Connected devices sections.
+- Added a LAN client activity list showing IP address, browser User-Agent, last requested path/port, request count, and last-seen time.
+- Added IP-level Kick and Unblock actions. Kicked clients receive HTTP 403 for subsequent requests while at least one site remains running.
+- Client activity is kept in memory only; entries expire after 30 minutes and the list/block state resets when all sites stop.
+- Clarified in the UI that multiple devices behind the same shared IP may be affected by an IP-level kick.

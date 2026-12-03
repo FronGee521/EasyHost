@@ -110,7 +110,11 @@ class ServerForegroundService : Service() {
 
     private fun stopSite(project: String) {
         servers.remove(project)?.let { try { it.stop() } catch (_: Exception) { } }
-        if (servers.isEmpty()) { cancelTimer(); releaseWifiLock() }
+        if (servers.isEmpty()) {
+            cancelTimer()
+            releaseWifiLock()
+            ClientRegistry.clear()
+        }
         publish()
     }
 
@@ -119,6 +123,7 @@ class ServerForegroundService : Service() {
         servers.clear()
         cancelTimer()
         releaseWifiLock()
+        ClientRegistry.clear()
         publish()
     }
 
@@ -278,6 +283,7 @@ class ServerForegroundService : Service() {
         servers.clear()
         cancelTimer()
         releaseWifiLock()
+        ClientRegistry.clear()
         ServerState.sites = emptyList()
         ToggleWidgetProvider.refresh(this)
         ToggleTileService.refresh(this)

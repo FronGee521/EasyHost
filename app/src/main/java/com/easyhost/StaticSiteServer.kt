@@ -58,6 +58,18 @@ class StaticSiteServer(
 
     override fun serve(session: IHTTPSession): Response {
         val ru = session.prefersRussian()
+        val clientIp = session.remoteIpAddress
+        if (!Auth.isLocal(clientIp)) {
+            ClientRegistry.record(
+                ip = clientIp,
+                userAgent = session.headers["user-agent"] ?: "Unknown browser",
+                path = session.uri.substringBefore('?'),
+                port = listeningPort
+            )
+            if (ClientRegistry.isBlocked(clientIp)) {
+                return page(ru, Response.Status.FORBIDDEN, Msg.CLIENT_BLOCKED)
+            }
+        }
 
         if (!Auth.isAuthorized(session, settings)) {
             return page(ru, Response.Status.UNAUTHORIZED, Msg.UNAUTHORIZED).also {

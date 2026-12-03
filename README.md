@@ -113,28 +113,3 @@ Gradle Wrapper пока не закоммичен. Создайте его од�
 
 ## Лицензия
 [MIT](LICENSE)
-
-
-## Release signing (GitHub Actions)
-
-Release APKs are built with a persistent upload key so users can install updates
-without uninstalling the previous version. Create and securely back up one JKS
-keystore, then configure these GitHub Actions repository secrets:
-
-- `EASYHOST_KEYSTORE_BASE64` — Base64-encoded JKS file (`base64 -w 0 release.jks`)
-- `EASYHOST_KEYSTORE_PASSWORD` — keystore password
-- `EASYHOST_KEY_ALIAS` — key alias
-- `EASYHOST_KEY_PASSWORD` — key password
-
-Do not commit the keystore or passwords. Keep an offline backup: losing the
-signing key prevents publishing compatible updates under the same application ID.
-The release workflow intentionally fails if any signing secret is missing.
-
-
-## Network access and EasyDrop
-
-If no password is configured, the server remains accessible from the phone itself,
-but requests from other devices receive HTTP Basic Authentication challenge (401).
-Set a password in Settings to enable access from other devices. EasyDrop intentionally
-does not impose an upload-size limit; uploaded files are subject to available device
-storage. Only expose the server on networks you trust. HTTP does not encrypt credentials.
