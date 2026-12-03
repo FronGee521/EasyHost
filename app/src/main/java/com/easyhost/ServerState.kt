@@ -15,6 +15,10 @@ object ServerState {
     var sites by mutableStateOf<List<ActiveSite>>(emptyList())
         internal set
 
+    /** Активные LAN-клиенты; пишет ClientRegistry, читают UI/виджет. */
+    var clients by mutableStateOf<List<ActiveClient>>(emptyList())
+        internal set
+
     /** Время автостопа (мс, unixtime) или 0, если таймер не задан. */
     var stopAt by mutableLongStateOf(0L)
         internal set
