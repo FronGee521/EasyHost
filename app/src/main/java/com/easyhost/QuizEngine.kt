@@ -37,9 +37,15 @@ object QuizEngine {
     }
 
     private fun startQ(i: Int) {
-        idx = i; phase = "q"; t0 + (if (qs[i].s > 0) qs[i].s .else secs) * 1000L
-        ps.values.forEach { it.ans = -1; it.gain = 0 }
+    idx = i
+    phase = "q"
+    t0 = now()
+    end = t0 + (if (qs[i].s > 0) qs[i].s else secs) * 1000L
+    ps.values.forEach {
+        it.ans = -1
+        it.gain = 0
     }
+}
 
     private fun reveal() {
         val q = qs[idx]; val total = (end - t0).coerceAtLeast(1)
