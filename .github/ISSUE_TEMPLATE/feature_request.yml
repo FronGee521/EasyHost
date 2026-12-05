@@ -1,0 +1,34 @@
+name: Feature request / Предложить функцию
+description: Suggest an idea / Предложить идею
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Проблема
+      description: What are you trying to do and what is hard today? / Что вы хотите сделать и что мешает?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution / Предлагаемое решение
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives / Альтернативы
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution / Участие
+      options:
+        - label: I would like to work on this / Готов(а) сделать это сам(а)
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist / Проверка
+      options:
+        - label: I searched existing issues and the README "Limitations" section / Я проверил(а) issue и раздел «Ограничения» в README
+          required: true

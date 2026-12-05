@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability / Уязвимость
+    url: https://github.com/FronGee521/EasyHost/security/advisories/new
+    about: Please report security problems privately, not as a public issue. / Сообщайте об уязвимостях приватно.

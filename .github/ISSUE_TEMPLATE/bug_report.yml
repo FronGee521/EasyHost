@@ -1,0 +1,63 @@
+name: Bug report / Сообщить об ошибке
+description: Something does not work as expected / Что-то работает не так
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! English or Russian is fine. / Спасибо! Можно писать на русском или английском.
+        Security issue? Please use a private advisory instead. / Уязвимость? Используйте приватный advisory.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened? / Что произошло?
+      description: Expected vs actual behavior. / Ожидаемое и фактическое поведение.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version / Версия приложения
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version and device / Версия Android и устройство
+      placeholder: "Android 14, Pixel 7"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Where does it happen? / Где проявляется?
+      options:
+        - In the app / В приложении
+        - In a browser on the phone / В браузере на телефоне
+        - In a browser on another device / В браузере на другом устройстве
+        - Widget or Quick Settings tile / Виджет или плитка
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots / Логи или скриншоты
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist / Проверка
+      options:
+        - label: I searched existing issues / Я поискал(а) среди существующих issue
+          required: true

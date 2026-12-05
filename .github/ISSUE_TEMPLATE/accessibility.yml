@@ -1,0 +1,26 @@
+name: Accessibility barrier / Барьер доступности
+description: Report a problem for users of assistive technology / Проблема для пользователей вспомогательных технологий
+labels: ["accessibility"]
+body:
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What is the barrier? / В чём барьер?
+      description: Screen or page and what is hard or impossible. / Экран или страница и что затруднено.
+    validations:
+      required: true
+  - type: input
+    id: tech
+    attributes:
+      label: Assistive technology / Вспомогательная технология
+      placeholder: "TalkBack, font scale 200%, Switch Access…"
+  - type: input
+    id: env
+    attributes:
+      label: App version, Android version, device / Версия приложения, Android, устройство
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix / Предложение по исправлению
