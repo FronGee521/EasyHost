@@ -94,7 +94,7 @@ object Auth {
     private fun escape(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
 
     /** Requests originating on the hosting phone: loopback or one of its own interface addresses. */
-    private fun isLocal(ip: String?): Boolean {
+    fun isLocal(ip: String?): Boolean {
         if (ip == null) return false
         val addr = try { InetAddress.getByName(ip.substringBefore('%')) } catch (_: Exception) { return false }
         if (addr.isLoopbackAddress) return true

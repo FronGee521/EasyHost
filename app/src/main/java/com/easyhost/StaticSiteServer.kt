@@ -72,6 +72,8 @@ class StaticSiteServer(
             ).also { it.addHeader("Cache-Control", "no-store") }
         }
 
+        if (session.uri.startsWith("/qz/")) return QuizEngine.handle(session)
+
         // API передачи файлов
         if (session.uri.startsWith("/api/")) return api.handle(session)
 
