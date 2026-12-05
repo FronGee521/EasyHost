@@ -37,7 +37,7 @@ object QuizEngine {
     }
 
     private fun startQ(i: Int) {
-        idx = i; phase = "q"; t0 = now(); end = t0 + qs[i].s * 1000L
+        idx = i; phase = "q"; t0 + (if (qs[i].s > 0) qs[i].s .else secs) * 1000L
         ps.values.forEach { it.ans = -1; it.gain = 0 }
     }
 
@@ -117,7 +117,7 @@ object QuizEngine {
                 val a = JSONArray(f["postData"] ?: "[]")
                 qs = (0 until a.length()).map {
                     val o = a.getJSONObject(it); val ar = o.getJSONArray("a")
-                    Q(o.getString("q"), (0 until ar.length()).map { i -> ar.getString(i) }, o.getInt("c"), o.optInt("t", 0).takeIf { t -> t > 0 } ?: secs)
+                    Q(o.getString("q"), (0 until ar.length()).map { i -> ar.getString(i) }, o.getInt("c"), o.optInt("t", 0).coerceAtLeast(0))
                 }
                 phase = "lobby"; idx = -1
             }
